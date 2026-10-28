@@ -1,31 +1,32 @@
-// model cliente
-// um model é uma representação de uma entidade do sistema (tabela)
+//Model Cliente
+// Um model é a representação de uma entidade do sistema (tabela)
 
 //importando o arquivo de conexão
 import connection from "../config/sequelize-config.js";
 //importando a biblioteca sequelize
 import Sequelize from "sequelize";
 
-// o método define() define a estrutura de uma tabela no banco
+//O método define() define a estrutura de uma tabela no banco
 const Cliente = connection.define('clientes', {
-    //atributos da tabela cliente
+    //Atributos da tabela 'clientes'
     nome: {
-        type: Sequelize.STRING,
-        allowNull: false,
-    },
-    cpf: {
         type: Sequelize.STRING,
         allowNull: false
     },
-    endereco: {
+    cpf:{
+        type:Sequelize.STRING,
+        allowNull: false
+    },
+    endereco:{
         type: Sequelize.STRING,
         allowNull: false
     }
+
 });
 
-//o método .sync() sincroniza a estrutura do model com a tabela no banco de dados
-//force: false -> sincroniza a tabela somente na primeira vez (somente se não existir)
+//O método .sync() sicroniza a estrutura do model com a tabela do banco de dados 
+//force:false sincroniza a tabela somente se não existir
 Cliente.sync({force: false});
 
-//exportando o módulo
+//Exportando o módulo
 export default Cliente;
